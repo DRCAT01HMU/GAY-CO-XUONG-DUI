@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng Quan Lý Thuyết Gãy Cổ Xương Đùi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes background-pan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(125deg, #f8f9fa, #e9ecef, #f8f9fa);
+            background-size: 200% 200%;
+            animation: background-pan 20s ease infinite;
+            color: #212529;
+        }
+        .dark body {
+            background: linear-gradient(125deg, #111827, #1f2937, #111827);
+            background-size: 200% 200%;
+            animation: background-pan 20s ease infinite;
+            color: #e5e7eb;
+        }
+        .dark .prose { color: #d1d5db; }
+        .dark table { background-color: #1f2937; }
+        .dark thead { background-color: #374151; }
+        .dark tbody tr { background-color: #1f2937; }
+        .dark tbody tr:nth-child(even) { background-color: #2b3646; }
+        .dark tbody tr:hover { background-color: #4b5563; }
+        .dark .sidebar { background-color: #1a2332; border-right-color: #374151; }
+        .dark .sidebar a:hover { background-color: #374151; }
+        .dark .sidebar a.active { background-color: #06b6d4; color: white; }
+        .dark #theme-toggle-btn { background-color: #374151; }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 0;
+            width: 4px;
+            background-color: #0891b2;
+            transition: height 0.2s ease-in-out;
+            border-radius: 2px;
+        }
+        .sidebar a:hover::before {
+            height: 60%;
+        }
+        .sidebar a.active {
+            background-color: #0891b2;
+            color: white;
+            font-weight: 600;
+        }
+        .sidebar a.active::before {
+            height: 100%;
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 55%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: clamp(4rem, 15vw, 9rem);
+            color: rgba(128, 128, 128, 0.08);
+            font-weight: 800;
+            z-index: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            letter-spacing: 0.5em;
+        }
+        .dark .watermark {
+             color: rgba(255, 255, 255, 0.05);
+        }
+        @media (max-width: 768px) {
+            .watermark { left: 50%; }
+        }
+        main, aside {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        tbody tr {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        tbody tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .dark tbody tr:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+        #back-to-top, #theme-toggle-btn {
+            transition: transform 0.2s ease-in-out;
+        }
+        #back-to-top:hover, #theme-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="transition-colors duration-300">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar w-full md:w-72 bg-white p-4 md:p-6 shadow-lg md:sticky md:top-0 md:h-screen transition-colors duration-300 z-20">
+            <h2 class="text-xl font-bold mb-4 text-cyan-700 dark:text-cyan-500 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                Mục lục
+            </h2>
+            <nav id="table-of-contents" class="flex flex-col space-y-2">
+                <a href="#section-1" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>I. Đại Cương</span>
+                </a>
+                <a href="#section-2" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 14l9-5-9-5-9 5 9 5z" /><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6" /></svg>
+                    <span>II. Giải Phẫu & Sinh Lý Bệnh</span>
+                </a>
+                <a href="#section-3" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10m16-10v10M8 7l4 10 4-10M6 21h12" /></svg>
+                    <span>III. Phân Loại</span>
+                </a>
+                <a href="#section-4" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    <span>IV. Chẩn Đoán</span>
+                </a>
+                <a href="#section-5" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                    <span>V. Điều Trị</span>
+                </a>
+                <a href="#section-6" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    <span>VI. Biến Chứng</span>
+                </a>
+                <a href="#section-7" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    <span>VII. Phục Hồi Chức Năng</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 sm:p-6 md:p-10 relative">
+            <header class="mb-8">
+                <h1 class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 pb-2">
+                    Tổng Quan Toàn Diện Gãy Cổ Xương Đùi
+                </h1>
+                <p class="mt-2 text-lg text-gray-700 dark:text-gray-300 font-bold">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật</p>
+            </header>
+
+            <!-- Watermark -->
+            <div class="watermark">TEAMDRCAT</div>
+
+            <!-- Table Container -->
+            <div class="overflow-x-auto shadow-xl rounded-lg z-10 relative">
+                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 transition-colors duration-300">
+                    <thead class="bg-gray-100 dark:bg-gray-800">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider w-1/4">Hạng mục</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider w-3/4">Nội dung chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700">
+                        <!-- Section 1: Đại Cương -->
+                        <tr id="section-1">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">I. ĐẠI CƯƠNG</td>
+                            <td class="px-6 py-4 align-top prose dark:prose-invert max-w-none">
+                                <h4 class="font-semibold">1.1. Định nghĩa</h4>
+                                <p>Gãy cổ xương đùi là loại gãy xương nằm giữa chỏm xương đùi và khối mấu chuyển. Đây là loại gãy nội khớp, trừ gãy nền cổ có một phần nhỏ đường gãy phía sau nằm ngoài bao khớp. Một số tác giả xếp gãy cổ xương đùi vào nhóm gãy xương khớp háng nội khớp (intra-capsular hip fracture).</p>
+                                
+                                <h4 class="font-semibold">1.2. Dịch tễ học</h4>
+                                <ul>
+                                    <li><strong>Đối tượng:</strong> Thường gặp ở hai nhóm: người trẻ tuổi do tai nạn năng lượng cao và người lớn tuổi (>60 tuổi) sau các cơ chế ngã nhẹ. Độ tuổi trung bình là 80 tuổi.</li>
+                                    <li><strong>Tỷ lệ:</strong> Ở Mỹ, hàng năm có khoảng 250.000 ca tổn thương đầu trên xương đùi, hơn 50% trong số đó là gãy cổ xương đùi.</li>
+                                    <li><strong>Giới tính:</strong> Nữ giới gặp nhiều hơn nam giới, chiếm 75-80%.</li>
+                                </ul>
+
+                                <h4 class="font-semibold">1.3. Yếu tố nguy cơ</h4>
+                                <ul>
+                                    <li><strong>Tuổi cao:</strong> Mật độ xương giảm, thị lực và khả năng giữ thăng bằng kém.</li>
+                                    <li><strong>Giới nữ:</strong> Đặc biệt sau tuổi mãn kinh do mật độ xương giảm nhanh.</li>
+                                    <li><strong>Bệnh lý mạn tính:</strong> Loãng xương, cường giáp, rối loạn nội tiết, bệnh lý thần kinh trung ương hoặc ngoại biên.</li>
+                                    <li><strong>Thuốc:</strong> Sử dụng corticoid kéo dài hoặc các thuốc điều trị bệnh lý thần kinh.</li>
+                                    <li><strong>Dinh dưỡng:</strong> Thiếu canxi và vitamin D.</li>
+                                    <li><strong>Chế độ sinh hoạt:</strong> Nghiện rượu, thuốc lá, lười vận động thể lực.</li>
+                                </ul>
+                            </td>
+                        </tr>
+
+                        <!-- Section 2: Giải Phẫu & Sinh Lý Bệnh -->
+                        <tr id="section-2">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">II. GIẢI PHẪU & SINH LÝ BỆNH</td>
+                            <td class="px-6 py-4 align-top prose dark:prose-invert max-w-none">
+                                <h4 class="font-semibold">2.1. Cấu trúc xương</h4>
+                                <ul>
+                                    <li><strong>Góc cổ-thân:</strong> Trục cổ xương đùi tạo với trục thân xương một góc trung bình là 130° ± 7°.</li>
+                                    <li><strong>Góc ngả trước:</strong> Cổ xương đùi hướng ra trước tạo một góc trung bình 12-14 độ.</li>
+                                    <li><strong>Cấu trúc bè xương:</strong> Gồm các bè chịu lực nén và lực căng. Giữa các bè xương này là <strong>Tam giác Ward</strong>, là điểm yếu nhất của cổ xương đùi và dễ bị gãy, đặc biệt ở người già bị loãng xương.</li>
+                                </ul>
+
+                                <h4 class="font-semibold">2.2. Bao khớp</h4>
+                                <ul>
+                                    <li>Là một cấu trúc vững chắc, che phủ toàn bộ chỏm và phần lớn cổ xương đùi.</li>
+                                    <li><strong>Ảnh hưởng đến liền xương:</strong> Do gãy nằm trong khớp, dịch khớp làm tiêu máu tụ và không có sự hình thành can xương ngoại vi. Sự liền xương chỉ còn nhờ vào màng trong xương.</li>
+                                </ul>
+                                
+                                <h4 class="font-semibold">2.3. Mạch máu nuôi dưỡng</h4>
+                                <ul>
+                                    <li><strong>Nguồn cấp máu:</strong> Rất nghèo nàn, gồm 3 nguồn chính:
+                                        <ol>
+                                            <li><strong>Động mạch mũ đùi trong và ngoài:</strong> Động mạch mũ đùi trong là nguồn cấp máu quan trọng nhất.</li>
+                                            <li><strong>Động mạch từ thân xương - nền cổ.</strong></li>
+                                            <li><strong>Động mạch dây chằng tròn:</strong> Rất nhỏ, không đủ để nuôi dưỡng chỏm khi gãy cổ di lệch.</li>
+                                        </ol>
+                                    </li>
+                                    <li><strong>Tổn thương khi gãy:</strong> Gãy càng sát chỏm và di lệch càng nhiều thì tổn thương mạch máu càng nặng. Máu chảy vào trong khớp làm tăng áp lực, cản trở dòng máu còn lại và gây <strong>hoại tử chỏm</strong>.</li>
+                                </ul>
+
+                                <h4 class="font-semibold">2.4. Sinh lý bệnh</h4>
+                                <ul>
+                                    <li><strong>Biến chứng toàn thân:</strong> Hay gặp ở người già, có thể dẫn đến nhiễm trùng (viêm phổi, tiết niệu), huyết khối tĩnh mạch sâu, loét tỳ đè. Tỷ lệ tử vong cao.</li>
+                                    <li><strong>Biến chứng tại chỗ:</strong> Khó liền xương và nguy cơ cao <strong>hoại tử vô khuẩn chỏm</strong> do tổn thương nguồn cấp máu.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        
+                        <!-- Section 3: Phân Loại -->
+                        <tr id="section-3">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">III. PHÂN LOẠI</td>
+                             <td class="px-6 py-4 align-top prose dark:prose-invert max-w-none">
+                                <h4 class="font-semibold">3.1. Theo vị trí giải phẫu (Delbet)</h4>
+                                <ul>
+                                    <li><strong>Gãy sát chỏm (Subcapital):</strong> Tiên lượng nặng, dễ hoại tử chỏm.</li>
+                                    <li><strong>Gãy cổ chính danh (Transcervical):</strong> Nằm giữa chỏm và khối mấu chuyển.</li>
+                                    <li><strong>Gãy nền cổ (Basicervical):</strong> Nối với hai mấu chuyển.</li>
+                                </ul>
+
+                                <h4 class="font-semibold">3.2. Theo độ chếch đường gãy (Pauwels)</h4>
+                                <ul>
+                                    <li><strong>Pauwels I:</strong> &lt; 30°. Lực nén ép nhiều, tiên lượng tốt.</li>
+                                    <li><strong>Pauwels II:</strong> 30° - 50° (hoặc 70°). Lực trượt tăng, tiên lượng dè dặt.</li>
+                                    <li><strong>Pauwels III:</strong> &gt; 50° (hoặc 70°). Lực trượt rất cao, rất khó liền.</li>
+                                </ul>
+
+                                <h4 class="font-semibold">3.3. Theo mức độ di lệch (Garden)</h4>
+                                <ul>
+                                    <li><strong>Garden I:</strong> Gãy không hoàn toàn, gãy cài nhau.</li>
+                                    <li><strong>Garden II:</strong> Gãy hoàn toàn nhưng không di lệch.</li>
+                                    <li><strong>Garden III:</strong> Gãy hoàn toàn, di lệch một phần.</li>
+                                    <li><strong>Garden IV:</strong> Gãy hoàn toàn, di lệch nhiều, chỏm xoay tự do.</li>
+                                </ul>
+                                
+                                <h4 class="font-semibold">3.4. Theo AO/OTA</h4>
+                                <p>Gãy cổ xương đùi được xếp vào nhóm <strong>31B</strong>.</p>
+                            </td>
+                        </tr>
+
+                        <!-- Section 4: Chẩn Đoán -->
+                        <tr id="section-4">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">IV. CHẨN ĐOÁN</td>
+                            <td class="px-6 py-4 align-top prose dark:prose-invert max-w-none">
+                                <h4 class="font-semibold">4.1. Lâm sàng</h4>
+                                <ul>
+                                    <li><strong>Gãy không di lệch (Garden I-II):</strong> Triệu chứng nghèo nàn, chỉ đau vùng háng khi vận động, không có biến dạng chi.</li>
+                                    <li><strong>Gãy di lệch (Garden III-IV):</strong> Triệu chứng điển hình: đau nhiều, sưng nề. Biến dạng chi: <strong>chân ngắn, đùi khép, bàn chân đổ xoay ngoài</strong>.</li>
+                                </ul>
+
+                                <h4 class="font-semibold">4.2. Cận lâm sàng</h4>
+                                <ul>
+                                    <li><strong>X-quang:</strong> Lựa chọn đầu tay. Cần chụp khung chậu thẳng và khớp háng thẳng-nghiêng. Tìm các dấu hiệu trực tiếp (đường gãy) và gián tiếp (gián đoạn đường Shenton, thay đổi góc cổ-thân).</li>
+                                    <li><strong>CT scan:</strong> Hữu ích cho gãy phức tạp hoặc khi X-quang không rõ.</li>
+                                    <li><strong>MRI:</strong> Tiêu chuẩn vàng để chẩn đoán gãy kín đáo (occult fracture) hoặc gãy mỏi.</li>
+                                </ul>
+                            </td>
+                        </tr>
+
+                        <!-- Section 5: Điều Trị (UPDATED) -->
+                        <tr id="section-5">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">V. ĐIỀU TRỊ</td>
+                            <td class="px-6 py-4 align-top">
+                                <div class="space-y-6">
+                                    
+                                    <!-- Card: Mục tiêu & Nguyên tắc -->
+                                    <div class="bg-sky-50 dark:bg-sky-900/30 p-5 rounded-xl shadow-lg border border-sky-200 dark:border-sky-800">
+                                        <h4 class="text-lg font-bold text-sky-800 dark:text-sky-300 flex items-center gap-3 mb-3">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13.5l3 3m0 0l3-3m-3 3v-6a1.5 1.5 0 011.5-1.5H15M21 10.5l-3-3m0 0l-3 3m3-3v6a1.5 1.5 0 01-1.5 1.5H9" /></svg>
+                                            Mục tiêu & Nguyên tắc
+                                        </h4>
+                                        <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 text-sm">
+                                            <li><strong>Mục tiêu:</strong> Hỗ trợ liền xương, phục hồi chức năng, phòng ngừa biến chứng, và giúp bệnh nhân có chức năng khớp háng như trước khi gãy.</li>
+                                            <li><strong>Nguyên tắc vàng:</strong> Phẫu thuật là lựa chọn hàng đầu để bệnh nhân vận động sớm, tránh biến chứng do nằm lâu.</li>
+                                            <li><strong>Thời gian:</strong> Phẫu thuật sớm (lý tưởng < 48 giờ) cho kết quả tốt nhất và giảm đáng kể tỷ lệ tử vong và biến chứng.</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Card: Điều trị bảo tồn -->
+                                    <div class="bg-amber-50 dark:bg-amber-900/30 p-5 rounded-xl shadow-lg border border-amber-200 dark:border-amber-800">
+                                        <h4 class="text-lg font-bold text-amber-800 dark:text-amber-300 flex items-center gap-3 mb-3">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg>
+                                            Điều trị bảo tồn
+                                        </h4>
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Chỉ định cực kỳ hạn chế:</strong> Dành cho gãy không di lệch (Garden I) ở người trẻ có thể mang bột, hoặc bệnh nhân có chống chỉ định tuyệt đối với phẫu thuật. Tỷ lệ biến chứng (khớp giả, hoại tử chỏm, biến chứng do nằm lâu) rất cao.</p>
+                                    </div>
+
+                                    <!-- Card: Phẫu Thuật -->
+                                    <div class="bg-emerald-50 dark:bg-emerald-900/30 p-5 rounded-xl shadow-lg border border-emerald-200 dark:border-emerald-800">
+                                        <h4 class="text-lg font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-3 mb-3">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                                            Điều trị phẫu thuật: Lựa chọn phương pháp
+                                        </h4>
+                                        <div class="space-y-4 text-sm">
+                                            <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                                                <p class="font-semibold text-gray-800 dark:text-gray-100">Bệnh nhân < 65 tuổi (Gãy di lệch)</p>
+                                                <p class="text-gray-600 dark:text-gray-400">→ <strong>Ưu tiên KẾT HỢP XƯƠNG (Internal Fixation)</strong> để bảo tồn chỏm xương đùi tự nhiên.</p>
+                                            </div>
+                                            <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                                                <p class="font-semibold text-gray-800 dark:text-gray-100">Bệnh nhân > 65 tuổi (Gãy không di lệch - Garden I/II)</p>
+                                                <p class="text-gray-600 dark:text-gray-400">→ <strong>KẾT HỢP XƯƠNG (Internal Fixation)</strong> là lựa chọn hàng đầu.</p>
+                                            </div>
+                                            <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                                                <p class="font-semibold text-gray-800 dark:text-gray-100">Bệnh nhân > 65 tuổi (Gãy di lệch - Garden III/IV)</p>
+                                                <p class="text-gray-600 dark:text-gray-400">→ <strong>THAY KHỚP HÁNG (Arthroplasty)</strong> là tiêu chuẩn:</p>
+                                                <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                                                    <li><strong>Năng động, minh mẫn, có thoái hóa khớp nền:</strong> Thay khớp háng TOÀN PHẦN (THA).</li>
+                                                    <li><strong>Ít vận động, suy giảm nhận thức, nhiều bệnh nền:</strong> Thay khớp háng BÁN PHẦN (Hemiarthroplasty).</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Card: Chi tiết Phẫu thuật -->
+                                    <div class="bg-violet-50 dark:bg-violet-900/30 p-5 rounded-xl shadow-lg border border-violet-200 dark:border-violet-800">
+                                        <h4 class="text-lg font-bold text-violet-800 dark:text-violet-300 flex items-center gap-3 mb-3">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                                            Chi tiết các phương pháp phẫu thuật
+                                        </h4>
+                                        <div class="space-y-4 text-sm">
+                                            <p><strong>a. Kết hợp xương (Internal Fixation):</strong><br>
+                                            Sử dụng vít và nẹp để cố định ổ gãy. Phổ biến nhất là nắn chỉnh kín dưới màn tăng sáng (C-arm) và bắt 3-4 vít xốp song song. Nẹp vít ép góc (DHS) được dùng cho gãy nền cổ hoặc gãy Pauwels III có lực trượt cao.</p>
+                                            
+                                            <p><strong>b. Thay khớp háng bán phần (Hemiarthroplasty):</strong><br>
+                                            Chỉ thay thế chỏm và cổ xương đùi. Chỏm đơn cực (unipolar) dùng cho người rất già yếu. Chỏm lưỡng cực (bipolar) có thêm một khớp phụ, về lý thuyết giúp giảm mòn ổ cối.</p>
+                                            <p><strong>c. Thay khớp háng toàn phần (Total Hip Arthroplasty - THA):</strong><br>
+                                            Thay cả chỏm và ổ cối nhân tạo. Cho chức năng tốt nhất ở bệnh nhân còn năng động.</p>
+                                            
+                                            <p><strong>*Xi măng xương (Bone Cement):</strong> Thường được sử dụng ở người già có xương loãng để cố định chuôi khớp nhân tạo tức thì và vững chắc.</p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Section 6: Biến Chứng -->
+                        <tr id="section-6">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">VI. BIẾN CHỨNG</td>
+                            <td class="px-6 py-4 align-top prose dark:prose-invert max-w-none">
+                                <h4 class="font-semibold">6.1. Hoại tử vô khuẩn chỏm (AVN)</h4>
+                                <p>Là biến chứng hay gặp nhất sau kết hợp xương. Tỷ lệ 15-33% ở gãy di lệch. Nguyên nhân do tổn thương mạch máu. Hậu quả là xẹp chỏm và thoái hóa khớp, cần thay khớp háng.</p>
+                                
+                                <h4 class="font-semibold">6.2. Khớp giả (Non-union)</h4>
+                                <p>Là tình trạng ổ gãy không liền xương (>6 tháng). Tỷ lệ 10-30% ở gãy di lệch. Điều trị có thể cần kết hợp xương lại, ghép xương hoặc thay khớp háng.</p>
+                                
+                                <h4 class="font-semibold">6.3. Biến chứng sau thay khớp</h4>
+                                <ul>
+                                    <li><strong>Trật khớp háng:</strong> Tỷ lệ 3-10%.</li>
+                                    <li><strong>Nhiễm trùng:</strong> Biến chứng rất nghiêm trọng.</li>
+                                    <li><strong>Lỏng khớp, mòn khớp:</strong> Biến chứng xa, cần phẫu thuật lại.</li>
+                                </ul>
+                            </td>
+                        </tr>
+
+                        <!-- Section 7: Phục Hồi Chức Năng -->
+                        <tr id="section-7">
+                            <td class="px-6 py-4 align-top font-bold text-cyan-600 dark:text-cyan-400">VII. PHỤC HỒI CHỨC NĂNG</td>
+                            <td class="px-6 py-4 align-top prose dark:prose-invert max-w-none">
+                                <h4 class="font-semibold">7.1. Sau kết hợp xương</h4>
+                                <p>Vận động biên độ khớp sớm. Chịu lực một phần với nạng, chỉ chịu lực hoàn toàn khi có dấu hiệu liền xương trên X-quang.</p>
+
+                                <h4 class="font-semibold">7.2. Sau thay khớp háng</h4>
+                                <p>Vận động và chịu lực sớm với dụng cụ hỗ trợ. Chương trình tập luyện tăng dần sức mạnh, biên độ và thăng bằng, hướng tới đi lại bình thường không cần hỗ trợ sau khoảng 12 tuần.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <footer class="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+                
+            </footer>
+        </main>
+    </div>
+
+    <!-- Back to Top & Theme Toggle Buttons -->
+    <button id="back-to-top" class="hidden fixed bottom-5 right-20 p-3 rounded-full bg-cyan-600 text-white hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition-all duration-300 shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+    
+    <button id="theme-toggle-btn" class="fixed bottom-5 right-5 p-3 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 shadow-lg">
+        <!-- Moon Icon -->
+        <svg id="theme-icon-dark" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+        <!-- Sun Icon -->
+        <svg id="theme-icon-light" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('hidden');
+                } else {
+                    backToTopButton.classList.add('hidden');
+                }
+            });
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            const sections = document.querySelectorAll('tbody tr[id]');
+            const navLinks = document.querySelectorAll('#table-of-contents a');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-40% 0px -60% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeIconDark = document.getElementById('theme-icon-dark');
+            const themeIconLight = document.getElementById('theme-icon-light');
+            const docElement = document.documentElement;
+
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                docElement.classList.add('dark');
+                themeIconLight.classList.add('hidden');
+                themeIconDark.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                docElement.classList.toggle('dark');
+                const isDarkMode = docElement.classList.contains('dark');
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+                themeIconLight.classList.toggle('hidden', isDarkMode);
+                themeIconDark.classList.toggle('hidden', !isDarkMode);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
